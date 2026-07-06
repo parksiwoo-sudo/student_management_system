@@ -32,11 +32,13 @@ class Student:
             print(f"학과: {self.major}\n")
             print(f"학번: {self.student_id}\n")
             print(f"과목:\n")
+            number=1
             if len(self.subjects)==0:
                 print("아직 등록된 과목이 없습니다 !\n")
             else:
                 for subject in self.subjects:
-                    print(f"{subject.name}({subject.credit},{subject.grade})\n")
+                    print(f"{number}. {subject.name}({subject.credit}학점,{subject.grade})\n")
+                    number+=1
                 
 
 def studentask():
@@ -132,12 +134,13 @@ while(True):
                         if delete_number+1<1 or delete_number+1>len(students):
                             print("존재하지 않는 학생 번호입니다 !\n")
                         else:
-                             student.pop(delete_number)
+                             students.pop(delete_number)
                              break
                     except ValueError:
                          print("숫자를 입력하세요 !\n")
                     
         elif choice1==4:
+            
             if len(students)==0:
                 print("선택할 학생이 없습니다 !\n")
             else:
@@ -158,13 +161,14 @@ while(True):
                          print("숫자를 입력하세요 !\n")
                 
                 while(True):
+                    print(f"{selected_student.name}")
                     match studentask():
-                        case "1":
+                        case 1:
                             selected_student.show_info()
-                        case "2":
+                        case 2:
                             while(True):
                                 subject_name=input("추가할 과목의 이름을 쓰시오: ").strip()
-                                if subject_name.isaplha():
+                                if subject_name.isalpha():
                                     break
                                 else:
                                     print("과목을 정확히 입력하세요 !\n")
@@ -182,19 +186,42 @@ while(True):
                                 grade_lists=["F","A+","A","B+","B","C+","C","D+","D"]
                                 if subject_grade not in grade_lists:
                                     print("존재하지 않는 등급입니다 !\n")
-                                    print("등급리스트: ")
+                                    print("|등급리스트|\n ")
                                     for grade_list in grade_lists:
-                                        print(f"{grade_list} |")
+                                        print(f"{grade_list} |",end="")
+                                    print("\n위 리스트 중 하나를 입력하세요 !")
+                                else:
+                                    break   
                             subject_foradd=Subject(subject_name,subject_credit,subject_grade)
                             selected_student.add_subject(subject_foradd)
-                        case "3":
-                            for subject in selected_student.subjects:
-                                print(f"{subject.name}|{subject.credit}학점|{subject.grade}\n")
-                            subject_forremove=int(input("삭제할 번호를 입력하시오: "))
-                            selected_student.pop_subject(subject_forremove-1)
-                        case "4":
-                            print(f"{selected_student.name}학생의 gpa: {selected_student.calculate_gpa()}")
-                        case "5":
+                                    
+                        case 3:
+                            if len(selected_student.subjects)==0:
+                                print("현재 삭제할 과목이 존재하지 않습니다 !")
+                            else:
+                                number=1
+                                for subject in selected_student.subjects:
+                                    print(f"{number}.{subject.name}|{subject.credit}학점|{subject.grade}\n")
+                                    number+=1
+                                while(True):
+                                    try:    
+                                        while(True):
+                                            subject_forremove=int(input("삭제할 번호를 입력하시오: "))
+                                            if subject_forremove<1 or subject_forremove>len(selected_student.subjects):
+                                                print("등록되지 않은 번호입니다 !")
+                                            else:
+                                                break
+                                        selected_student.pop_subject(subject_forremove-1)
+                                        break
+                                    except ValueError:
+                                        print("번호를 숫자로 입력하세요 !")
+                        
+                        case 4:
+                            if len(selected_student.subjects)==0:
+                                print("현재 과목이 존재하지 않습니다 !")
+                            else:
+                                print(f"{selected_student.name}학생의 gpa: {selected_student.calculate_gpa()}")
+                        case 5:
                             break
         elif choice1==0:
             break
