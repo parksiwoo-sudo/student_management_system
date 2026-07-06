@@ -3,6 +3,8 @@ class Subject:
             self.name=name
             self.credit=credit
             self.grade=grade
+
+grade_table = {"A+": 4.5,"A": 4.0,"B+": 3.5,"B": 3.0,"C+": 2.5,"C": 2.0,"D+": 1.5,"D": 1.0,"F": 0.0}          
 class Student:
         def __init__(self,name,year,major,student_id):
             self.name=name
@@ -20,12 +22,14 @@ class Student:
         def calculate_gpa(self):
             grade_sum=0
             credit_sum=0
-            grade_table = {"A+": 4.5,"A": 4.0,"B+": 3.5,"B": 3.0,"C+": 2.5,"C": 2.0,"D+": 1.5,"D": 1.0,"F": 0.0}
             for subject in self.subjects:
                 grade_sum+=grade_table[subject.grade]*subject.credit
                 credit_sum+=subject.credit
-            gpa=grade_sum/credit_sum
-            return gpa
+            if credit_sum == 0:
+                    return 0
+            else:
+                gpa=grade_sum/credit_sum
+                return gpa
 
         def show_info(self):
             print(f"이름: {self.name}\n")
@@ -42,22 +46,25 @@ class Student:
                 
 
 def studentask():
-        try:
-            print("1. 학생정보보기\n")
-            print("2. 과목 추가\n")
-            print("3. 과목 삭제\n")
-            print("4. GPA 계산\n")
-            print("5. 메뉴로 되돌아가기\n")
-            while(True):
-                choice3=int(input("원하는 옵션을 선택하시오: "))
-                if choice3<1 or choice3>5:
-                    print("잘못된 숫자입니다 !\n")
-                else:
-                    break
-
-        except ValueError:
-            print("숫자를 입력하세요 !\n")
+        while(True):
+            try:
+                print("1. 학생정보보기\n")
+                print("2. 과목 추가\n")
+                print("3. 과목 삭제\n")
+                print("4. GPA 계산\n")
+                print("5. 메뉴로 되돌아가기\n")
+                while(True):
+                    choice3=int(input("원하는 옵션을 선택하시오: "))
+                    if choice3<1 or choice3>5:
+                        print("잘못된 숫자입니다 !\n")
+                    else:
+                        break
+                break
+            except ValueError:
+                print("숫자를 입력하세요 !\n")
+        
         return choice3  
+grade_lists=["F","A+","A","B+","B","C+","C","D+","D"]
 students=[]
 while(True):
     try:
@@ -119,7 +126,7 @@ while(True):
                  print("현재 등록된 학생이 없습니다 !\n")
             else:
                 for student in students:
-                    print(f"{student.name}| {student.year}학년| {student.major}| {student.student_id}")
+                    print(f"{student.name} | {student.year}학년 | {student.major} | {student.student_id}")
         elif choice1==3:
             if not students:
                  print("현재 삭제할 학생이 없습니다 !\n")
@@ -141,7 +148,7 @@ while(True):
                     
         elif choice1==4:
             
-            if len(students)==0:
+            if not students:
                 print("선택할 학생이 없습니다 !\n")
             else:
                 number=1
@@ -183,7 +190,7 @@ while(True):
                                     print("학점을 숫자로 입력하세요 !\n")
                             while(True):
                                 subject_grade=input("추가할 과목의 점수를 쓰시오: ")
-                                grade_lists=["F","A+","A","B+","B","C+","C","D+","D"]
+                                
                                 if subject_grade not in grade_lists:
                                     print("존재하지 않는 등급입니다 !\n")
                                     print("|등급리스트|\n ")
@@ -194,9 +201,9 @@ while(True):
                                     break   
                             subject_foradd=Subject(subject_name,subject_credit,subject_grade)
                             selected_student.add_subject(subject_foradd)
-                                    
+                                   
                         case 3:
-                            if len(selected_student.subjects)==0:
+                            if not selected_student.subjects:
                                 print("현재 삭제할 과목이 존재하지 않습니다 !")
                             else:
                                 number=1
@@ -217,7 +224,7 @@ while(True):
                                         print("번호를 숫자로 입력하세요 !")
                         
                         case 4:
-                            if len(selected_student.subjects)==0:
+                            if not selected_student.subjects:
                                 print("현재 과목이 존재하지 않습니다 !")
                             else:
                                 print(f"{selected_student.name}학생의 gpa: {selected_student.calculate_gpa()}")
